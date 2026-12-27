@@ -16,4 +16,20 @@ variable "proxmox_api_token" {
 	description	=	"identity for management commands"
 }
 
+variable "proxmox_snippets_storage_id" {
+	type		=	string
+	description	=	"storage id containing contents: snippets"
+	default		=	"local-lvm"
+}
 
+variable "proxmox_vmvol_storage_id" {
+	type		=	string
+	description	=	"storage id containing contents: vm volumes"
+	default		=	"local-lvm"
+}
+
+variable "proxmox_vm1_ip" {
+	type		=	string
+	description	=	"ip assigned to vm1"
+	const		=	true
+}

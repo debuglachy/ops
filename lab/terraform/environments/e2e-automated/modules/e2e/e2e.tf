@@ -61,7 +61,7 @@ resource "proxmox_virtual_environment_vm" "vm1" {
     datastore_id = var.proxmox_vmvol_storage_id
     ip_config {
       ipv4 {
-        address = "dhcp"
+        address = var.proxmox_vm1_ip
       }
     }
     user_data_file_id = proxmox_virtual_environment_file.user_data_cloud_config.id
