@@ -1,0 +1,42 @@
+# For e2e-automated terraform project (ops/lab/terraform/environments/e2e-automated)
+
+- name: Install terraform
+  hosts: localhost
+  tasks:
+    - name: Add repository
+      become: true
+      deb822_repository:
+        name: terraform-repo
+        types: deb
+        uris: https://apt.releases.hashicorp.com
+        suites: '{{ ansible_distribution_release }}'
+        components: main
+        architectures: amd64
+        signed_by: https://apt.releases.hashicorp.com/gpg
+    
+    - name: Install terraform package
+      become: true
+      apt:
+        name: terraform
+        state: present
+        update_cache: true
+
+    - name: Deploy local plan
+      community.general.terraform:
+        project_path: '~/e2e-automated'
+        state: present
+        provider_upgrade: true
+        force_init: true
+#     Store the outputs defined in the terraform project
+      register: tf_result
+
+- name: Connect to machine
+# Retrieve value from stored outputs
+  hosts: '{{ tf_result.outputs.dest_vm_ip.value }}'
+  tasks:
+    - name: Install docker
+      become: true
+      apt:
+        name: docker.io
+        state: present
+        update_cache: true
